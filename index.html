@@ -1,0 +1,177 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Fathima Store</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#2d6a4f">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Fathima Store">
+  <link rel="manifest" href="manifest.json?v=2">
+  <link rel="icon" type="image/png" sizes="192x192" href="icons/fs-premium-192.png">
+  <link rel="apple-touch-icon" href="icons/fs-premium-192.png">
+  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@400;600;700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body class="intro-active">
+
+<div class="app-intro" id="appIntro" aria-hidden="true">
+  <div class="intro-orb intro-orb-one"></div>
+  <div class="intro-orb intro-orb-two"></div>
+  <div class="intro-grid"></div>
+  <div class="intro-card">
+    <div class="intro-logo">FS</div>
+    <h1>Fathima Store</h1>
+    <p>Fresh groceries, beautifully simple.</p>
+  </div>
+</div>
+
+<button class="info-fab" id="infoBtn" type="button" aria-label="Store information">i</button>
+<div class="toast" id="cartToast" role="status" aria-live="polite" aria-atomic="true">Added to cart</div>
+
+<div class="app">
+  <header class="hero">
+    <div class="brand">
+      <div class="logo">FS</div>
+      <div>
+        <h1>Fathima Store</h1>
+        <p>Fresh groceries, made simple.</p>
+      </div>
+    </div>
+    <div class="hero-card">
+      <div class="hero-text">
+        <h2>Fresh picks</h2>
+        <p>Simple shopping on WhatsApp.</p>
+      </div>
+      <div class="hero-stats">
+        <div>
+          <span class="stat-label">Fresh</span>
+          <span class="stat-value">Daily stock</span>
+        </div>
+        <div>
+          <span class="stat-label">Order</span>
+          <span class="stat-value">Quickly</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <section class="toolbar">
+    <div class="search">
+      <input id="searchInput" type="search" placeholder="Search items..." autocomplete="off">
+    </div>
+    <nav id="categories" class="chips"></nav>
+  </section>
+
+  <main id="products" class="grid"></main>
+
+  <div class="empty" id="emptyState">
+    <h3>No items found</h3>
+    <p>Try a different category or search term.</p>
+  </div>
+
+  <section class="history" id="orderHistorySection" aria-labelledby="orderHistoryTitle">
+    <div class="history-header">
+      <h2 id="orderHistoryTitle">Previous Orders</h2>
+      <p>Quickly repeat your recent grocery lists.</p>
+    </div>
+    <div class="history-empty" id="orderHistoryEmpty">No previous orders yet.</div>
+    <div class="history-list" id="orderHistoryList"></div>
+  </section>
+
+  <section class="support-panel" aria-labelledby="supportPanelTitle">
+    <div class="support-panel-header">
+      <h2 id="supportPanelTitle">Need Help?</h2>
+      <p>Send a quick message for help, suggestions, or missing items.</p>
+    </div>
+    <div class="support-actions" id="supportActions">
+      <button class="support-action" type="button" data-support-type="help">
+        <strong>Help & Support</strong>
+        <span>Ask a question about ordering or delivery.</span>
+      </button>
+      <button class="support-action" type="button" data-support-type="suggest">
+        <strong>Suggest an Item</strong>
+        <span>Tell us what product you want to see in the store.</span>
+      </button>
+      <button class="support-action" type="button" data-support-type="missing">
+        <strong>Report Missing Item</strong>
+        <span>Let us know if a product is not listed or not showing.</span>
+      </button>
+    </div>
+  </section>
+
+  <footer class="site-footer" aria-label="Copyright notice">
+    <p>&copy; 2026 Fathima Store. All rights reserved.</p>
+  </footer>
+</div>
+
+<div class="info-modal" id="infoModal" aria-hidden="true">
+  <div class="info-modal-backdrop" id="infoModalBackdrop"></div>
+  <div class="info-modal-card" role="dialog" aria-modal="true" aria-labelledby="infoModalTitle">
+    <div class="info-modal-header">
+      <h3 id="infoModalTitle">Store Info</h3>
+      <button class="info-modal-close" id="infoModalClose" type="button" aria-label="Close">X</button>
+    </div>
+    <div class="info-modal-body">
+      <p>• Prices may vary based on availability in the store</p>
+      <p>• Images are for representation purposes only</p>
+    </div>
+  </div>
+</div>
+
+<div class="order-bar">
+  <button class="clear-cart" id="clearCartBtn" style="display:none;">🗑 Clear cart</button>
+  <div class="order-summary">
+    <div class="summary-topline">
+      <div class="summary-label">Your cart</div>
+      <div class="cart-badge" aria-hidden="true">
+        <span class="cart-icon"></span>
+        <span class="cart-count-badge" id="cartCountBadge">0</span>
+      </div>
+    </div>
+    <div class="summary-value" id="summaryText">0 items · ₹0</div>
+  </div>
+  <button id="orderBtn"><span class="wa-icon" aria-hidden="true"></span>View Cart</button>
+</div>
+
+<div class="modal" id="orderModal" aria-hidden="true">
+  <div class="modal-backdrop" id="orderModalBackdrop"></div>
+  <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="orderModalTitle">
+    <div class="modal-header">
+      <h3 id="orderModalTitle">Order Preview</h3>
+      <button class="modal-close" id="orderModalClose" aria-label="Close">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="preview-list" id="orderPreviewList"></div>
+      <div class="preview-total">
+        <span>Total</span>
+        <strong id="orderPreviewTotal">₹0</strong>
+      </div>
+      <div class="preview-time">
+        <label for="preferredTime">Preferred time (optional)</label>
+        <select id="preferredTime">
+          <option value="Anytime" selected>Anytime</option>
+          <option value="Morning">Morning</option>
+          <option value="Afternoon">Afternoon</option>
+          <option value="Evening">Evening</option>
+        </select>
+      </div>
+      <div class="preview-note">
+        <label for="orderNote">Custom message (optional)</label>
+        <textarea id="orderNote" maxlength="150" placeholder="Add a note (optional)…"></textarea>
+      </div>
+    </div>
+    <div class="modal-actions">
+      <button class="modal-btn cancel" id="orderCancel">Cancel</button>
+      <button class="modal-btn confirm" id="orderConfirm">Confirm &amp; Send</button>
+    </div>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
+
